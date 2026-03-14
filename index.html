@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Honesty Story</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+}
+
+h1{
+    color:#333;
+}
+
+#storyImage{
+    width:500px;
+    height:auto;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+#subtitle{
+    font-size:28px;
+    margin-top:20px;
+    color:#222;
+    font-weight:bold;
+}
+
+button{
+    padding:10px 25px;
+    font-size:18px;
+    margin-top:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Story: The Honest Boy</h1>
+
+<img id="storyImage" src="image1.png">
+
+<div id="subtitle">
+A boy found a lost wallet.
+</div>
+
+<br>
+
+<button onclick="startStory()">Play Story</button>
+
+<script>
+
+const story = [
+
+{
+text:"A boy found a lost wallet.",
+image:"image1.png"
+},
+
+{
+text:"He gave it to his teacher.",
+image:"image2.png"
+},
+
+{
+text:"The teacher returned it to the owner.",
+image:"image3.png"
+},
+
+{
+text:"Everyone praised the boy.",
+image:"image4.png"
+},
+
+{
+text:"Moral. Always be honest.",
+image:"image5.png"
+}
+
+];
+
+let index = 0;
+
+function speak(text){
+
+let speech = new SpeechSynthesisUtterance(text);
+speech.lang = "en-US";
+
+speech.onend = function(){
+
+index++;
+
+if(index < story.length){
+showStory();
+}
+
+};
+
+speechSynthesis.speak(speech);
+
+}
+
+function showStory(){
+
+document.getElementById("subtitle").innerText = story[index].text;
+document.getElementById("storyImage").src = story[index].image;
+
+speak(story[index].text);
+
+}
+
+function startStory(){
+
+index = 0;
+showStory();
+
+}
+
+</script>
+
+</body>
+</html>
